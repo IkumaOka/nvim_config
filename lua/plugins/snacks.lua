@@ -4,6 +4,8 @@ return {
   lazy = false,
   opts = {
     bigfile = { enabled = true },
+    input = { enabled = true },
+    picker = { enabled = true, ui_select = true },
     notifier = { enabled = true, timeout = 3000 },
     quickfile = { enabled = true },
     words = { enabled = true },

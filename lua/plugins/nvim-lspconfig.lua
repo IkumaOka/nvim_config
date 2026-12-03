@@ -2,18 +2,14 @@ return {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
-        "williamboman/mason.nvim",
-        "williamboman/mason-lspconfig.nvim",
+        "mason-org/mason.nvim",
+        "mason-org/mason-lspconfig.nvim",
         "saghen/blink.cmp",
     },
     config = function()
         require("mason").setup()
 
-        local ensure_installed = { 'gopls', 'lua_ls', 'pyright', 'ruff', 'rust_analyzer', 'ts_ls', 'jsonls', 'yamlls', 'ocamllsp' }
-        require("mason-lspconfig").setup {
-            automatic_installation = true,
-            ensure_installed = ensure_installed,
-        }
+        local ensure_installed = { 'gopls', 'lua_ls', 'pyright', 'ruff', 'rust_analyzer', 'ts_ls', 'vue_ls', 'jsonls', 'yamlls', 'ocamllsp' }
 
         local capabilities = require("blink.cmp").get_lsp_capabilities()
 
@@ -27,6 +23,10 @@ return {
             end
             vim.lsp.config(server_name, opts)
         end
-        vim.lsp.enable(ensure_installed)
+
+        -- mason-lspconfig v2 はインストール済みサーバーを自動で vim.lsp.enable する
+        require("mason-lspconfig").setup {
+            ensure_installed = ensure_installed,
+        }
     end
 }

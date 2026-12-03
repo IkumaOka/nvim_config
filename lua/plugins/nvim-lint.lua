@@ -11,7 +11,13 @@ return {
       typescript = { "eslint" },
       javascriptreact = { "eslint" },
       typescriptreact = { "eslint" },
+      vue = { "eslint" },
+      sql = { "sqlfluff" },
     }
+
+    -- dbt's jinja templater needs a real file path, not stdin
+    lint.linters.sqlfluff.args = { "lint", "--format=json" }
+    lint.linters.sqlfluff.stdin = false
 
     vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost" }, {
       callback = function()
