@@ -10,7 +10,7 @@ require('lazy').setup({
     { import = "plugins.bufferline" },
     { import = "plugins.nvim-treesitter" },
     { import = "plugins.sidekick" },
-    { import = "plugins.kanagawa" },
+    { import = "plugins.colorschemes" },
     { import = "plugins.smart-splits" },
     { import = "plugins.which-key" },
     { import = "plugins.alpha" },
@@ -27,6 +27,5 @@ require('lazy').setup({
     { import = "plugins.indent-blankline" },
     { import = "plugins.flash" },
     { import = "plugins.nvim-dap" },
-    -- { import = "plugins.tokyonight" }
   },
 })

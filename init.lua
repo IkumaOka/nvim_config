@@ -114,4 +114,5 @@ vim.api.nvim_create_autocmd("VimEnter", {
 
 require("config.lazy")
 require("plugins")
+require("core.theme").setup()
 
