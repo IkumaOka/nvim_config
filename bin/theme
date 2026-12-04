@@ -1,0 +1,37 @@
+#!/bin/zsh
+# nvim と WezTerm のテーマをまとめて切り替える
+#   theme            一覧を表示（* が今のテーマ）
+#   theme <id>       切り替える
+#   theme random     今以外からランダムに選ぶ
+# 開いている WezTerm と nvim は状態ファイルの変更を見て自動で追従する
+set -eu
+
+state_dir="$HOME/.local/state/theme"
+state_file="$state_dir/current"
+themes=(gruvbox kanagawa-wave kanagawa-dragon catppuccin tokyonight rose-pine everforest nightfox)
+
+current="gruvbox"
+[[ -f "$state_file" ]] && current="$(head -n1 "$state_file" | tr -d '[:space:]')"
+
+if (( $# == 0 )); then
+  for t in $themes; do
+    if [[ "$t" == "$current" ]]; then print "* $t"; else print "  $t"; fi
+  done
+  exit 0
+fi
+
+id="$1"
+if [[ "$id" == "random" ]]; then
+  others=(${themes:#$current})
+  id="${others[$(( RANDOM % ${#others} + 1 ))]}"
+fi
+
+if (( ! ${themes[(Ie)$id]} )); then
+  print -u2 "テーマが見つかりません: $id"
+  print -u2 "使えるテーマ: ${themes[*]}"
+  exit 1
+fi
+
+mkdir -p "$state_dir"
+print "$id" > "$state_file"
+print "テーマ: $id"
